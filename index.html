@@ -1,0 +1,52 @@
+<!DOCTYPE html>	
+<html lang="es">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>TSA - Therapy Session Analyzer</title>
+	</head>
+	<body>
+		<header>
+			<h1>Analizador de Sesión de Terapia</h1>
+			<button>
+				<span>Cargar Archivo (.txt)</span>
+			</button>
+			<button>
+				<span>Realizar Análisis</span>
+			</button>
+		</header>
+		<div id="contenido">
+			<nav id="barra-lat" class="nav-list">
+				<button class="nav-item active">
+					<span>Inicio</span>
+				</button>
+				<button class="nav-item">
+					<span>Historial de sesiones</span>
+				</button>
+				<button class="nav-item">
+					<span>Pacientes</span>
+				</button>
+				<button class="nav-item">
+					<span>Reportes</span>
+				</button>
+				<button class="nav-item">
+					<span>Ayuda</span>
+				</button>
+			</nav>
+			<main>
+				<div id="texto-session">
+					<!--Aqui va lo que se leyo del archivo txt-->
+				</div>
+				<div id="resultados">
+					<!--Muestra los resultados de lo que se leyo, junto con los stats de la sesion, y el diagnostico-->
+				</div>
+				<button id="reporte">
+					<span>Exportar reporte (PDF)</span>
+				</button>
+			</main>
+		</div>
+	<script>
+		xd = 12;
+	</script>
+	</body>
+</html>
