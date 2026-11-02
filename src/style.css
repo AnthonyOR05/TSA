@@ -1,0 +1,156 @@
+:root {
+  --azul-oscuro: #0d1330;
+  --azul-activo: #2f4fb8;
+  --morado: #6c3ce0;
+  --fondo: #eef0f8;
+  --tarjeta: #ffffff;
+  --texto: #1b1f3b;
+  --texto-claro: #c9cdea;
+  --borde: #d9dcee;
+  --verde: #1f7a4d;
+  --radio: 12px;
+}
+
+/* ============ Base ============ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* ============ Header ============ */
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  background: var(--azul-oscuro);
+  color: white;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  margin-right: auto; /* empuja los botones a la derecha */
+}
+
+header button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--morado);
+  background: transparent;
+  color: white;
+}
+
+header button:hover {
+  background: var(--morado);
+}
+
+/* ============ Layout: barra lateral + contenido ============ */
+#contenido {
+  display: flex;
+  flex: 1;
+}
+
+/* ============ Barra lateral ============ */
+#barra-lat {
+  width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 12px;
+  background: var(--azul-oscuro);
+}
+
+.nav-item {
+  text-align: left;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texto-claro);
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-item.active {
+  background: var(--azul-activo);
+  color: white;
+}
+
+/* ============ Contenido principal ============ */
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-content: start;
+  padding: 24px;
+}
+
+#texto-session,
+#resultados {
+  min-height: 400px;
+  padding: 20px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+/* El texto de la sesión conserva saltos de línea y se ve como código */
+#texto-session {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow: auto;
+}
+
+/* ============ Botón exportar ============ */
+#reporte {
+  grid-column: 1 / -1; /* ocupa todo el ancho de la fila */
+  justify-self: start;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background: var(--verde);
+  color: white;
+}
+
+#reporte:hover {
+  filter: brightness(1.1);
+}
+
+/* ============ Pantallas pequeñas ============ */
+@media (max-width: 800px) {
+  #contenido {
+    flex-direction: column;
+  }
+  #barra-lat {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .nav-item {
+    white-space: nowrap;
+  }
+  main {
+    grid-template-columns: 1fr;
+  }
+}
