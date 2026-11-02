@@ -7,47 +7,46 @@
 		<title>TSA - Therapy Session Analyzer</title>
 	</head>
 	<body>
+		<input type="file" id="input-archivo" accept=".txt,.tsa" hidden>
 		<header>
 			<h1>Analizador de Sesión de Terapia</h1>
-			<button>
+			<button id="cargartxt">
 				<span>Cargar Archivo (.txt)</span>
 			</button>
-			<button>
+			<button id="analizar">
 				<span>Realizar Análisis</span>
 			</button>
 		</header>
 		<div id="contenido">
 			<nav id="barra-lat" class="nav-list">
-				<button class="nav-item active">
+				<button class="nav-item active" id="inicio">
 					<span>Inicio</span>
 				</button>
-				<button class="nav-item">
+				<button class="nav-item" id="historial">
 					<span>Historial de sesiones</span>
 				</button>
-				<button class="nav-item">
+				<button class="nav-item" id="pacientes">
 					<span>Pacientes</span>
 				</button>
-				<button class="nav-item">
+				<button class="nav-item" id="reportes">
 					<span>Reportes</span>
 				</button>
-				<button class="nav-item">
+				<button class="nav-item" id="ayuda">
 					<span>Ayuda</span>
 				</button>
 			</nav>
 			<main>
-				<div id="texto-session">
+				<pre id="texto-session">
 					<!--Aqui va lo que se leyo del archivo txt-->
-				</div>
+				</pre>
 				<div id="resultados">
 					<!--Muestra los resultados de lo que se leyo, junto con los stats de la sesion, y el diagnostico-->
 				</div>
-				<button id="reporte">
+				<button id="reporte" disabled>
 					<span>Exportar reporte (PDF)</span>
 				</button>
 			</main>
 		</div>
-	<script>
-		xd = 12;
-	</script>
+	<script src="./src/main.js"></script>
 	</body>
 </html>
