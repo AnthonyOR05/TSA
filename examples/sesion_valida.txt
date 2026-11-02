@@ -1,0 +1,5 @@
+TERAPEUTA: ¿Cómo se ha sentido durante esta semana? 
+PACIENTE: He tenido problemas para dormir y me he sentido preocupado. 
+TERAPEUTA:  ¿Existe  alguna  situación  específica  que  esté  provocando  esa 
+preocupación? 
+PACIENTE: Principalmente los problemas relacionados con la escuela.

@@ -19,14 +19,20 @@ input_archivo.addEventListener("change", async () => {
 
   contenido = await archivo.text();
   texto_session.textContent = contenido;
+  mensaje.hidden = true;
   resultados.textContent = ""; // limpia resultados anteriores
 });
 
+function mostrarMensaje(texto) {
+  mensaje.textContent = texto;
+  mensaje.hidden = false;
+}
+
 analizar.addEventListener("click", () => {
   if (contenido === "") {
-    resultados.textContent = "Primero carga un archivo.";
+    mostrarMensaje("Primero carga un archivo.");
     return;
-  }
+  } 
 
   // Por ahora solo cuenta líneas, aquí después irán lexer/parser
   const lineas = contenido.split("\n").filter(l => l.trim() !== "");

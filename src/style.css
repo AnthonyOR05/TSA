@@ -104,6 +104,15 @@ main {
   padding: 24px;
 }
 
+.mensaje {
+  grid-column: 1 / -1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fdecec;
+  color: #c62828;
+  border: 1px solid #f5b5b5;
+}
+
 #texto-session,
 #resultados {
   min-height: 400px;
