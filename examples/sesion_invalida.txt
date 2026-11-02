@@ -1,0 +1,4 @@
+TERAPEUTA ¿Cómo está?
+DOCTOR: Cuénteme más.
+PACIENTE:
+PACIENTE: Me siento mal @ hoy.

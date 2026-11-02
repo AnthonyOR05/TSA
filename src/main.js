@@ -33,10 +33,29 @@ analizar.addEventListener("click", () => {
     mostrarMensaje("Primero carga un archivo.");
     return;
   } 
+  
+  const { tokens, errores } = tokenizar(contenido);
+  resultados.textContent = "";
 
-  // Por ahora solo cuenta líneas, aquí después irán lexer/parser
-  const lineas = contenido.split("\n").filter(l => l.trim() !== "");
-  resultados.textContent = `Se leyeron ${lineas.length} líneas.`;
+  if (errores.length > 0) {
+    const lista = document.createElement("ul");
+    errores.forEach(e => {
+      const li = document.createElement("li");
+      li.textContent = `${e.codigo} (línea ${e.linea}, columna ${e.columna}): ${e.mensaje}`;
+      lista.appendChild(li);
+    });
+    resultados.appendChild(lista);
+  }
+
+  const tabla = document.createElement("table");
+  tabla.innerHTML = "<tr><th>Tipo</th><th>Valor</th><th>Línea</th><th>Col</th></tr>";
+  tokens.forEach(t => {
+    const fila = tabla.insertRow();
+    [t.tipo, t.valor, t.linea, t.columna].forEach(dato => {
+      fila.insertCell().textContent = dato;
+    });
+  });
+  resultados.appendChild(tabla);
 });
 
 menuItems.forEach(item => {
