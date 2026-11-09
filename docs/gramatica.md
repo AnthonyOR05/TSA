@@ -54,10 +54,10 @@ linea   = HABLANTE , DOS_PUNTOS , texto , NEWLINE ;
 
 texto   = elemento , { elemento } ;
 
-elemento = PALABRA | SIGNO ;
+elemento = PALABRA | SIGNO | DOS_PUNTOS ;
 ```
 
-Un turno es válido si empieza con un hablante reconocido, tiene `:` y contiene al menos un elemento de texto.
+Un turno es válido si empieza con un hablante reconocido, tiene `:` y contiene al menos una `PALABRA` o `SIGNO` después. Los `:` adicionales dentro del texto se aceptan (por ejemplo, "la hora: 5").
 
 ---
 
@@ -95,9 +95,9 @@ Las frases se buscan sobre el texto normalizado. **Las frases más largas se pru
 | `AFIRMACION` | `gracias por`, `es normal`, `esta bien`, `buen trabajo`, `tiene sentido`, `es valido` |
 | `RESISTENCIA` | `no quiero`, `no sirve`, `para que`, `no tiene caso`, `no voy a`, `ya intente todo` |
 | `CAMBIO_POSITIVO` | `creo que puedo`, `me ayudo`, `me siento mejor`, `voy a intentar`, `tiene razon`, `quiero intentar` |
-| `RELATO_EMOCIONAL` | `me siento`, `me he sentido`, `problemas para`, `preocupado`, `preocupada`, `ansioso`, `ansiosa`, `triste`, `miedo`, `angustia`, `estres` |
+| `RELATO_EMOCIONAL` | `me siento`, `me he sentido`, `problemas para`, `preocupado`, `preocupada`, `ansioso`, `ansiosa`, `triste`, `miedo`, `angustia`, `estres`, `estresado`, `estresada`, `no puedo mas`, `desesperado`, `desesperada` |
 
-**Negación:** si `no`, `nunca` o `ya no` aparece hasta 2 palabras antes de una palabra de `RELATO_EMOCIONAL`, esa coincidencia no cuenta (ejemplo: "no estoy triste").
+**Negación:** si `no` o `nunca` (incluye `ya no`) aparece hasta 2 palabras antes de una frase de `RELATO_EMOCIONAL` o `CAMBIO_POSITIVO`, esa coincidencia no cuenta (ejemplos: "no estoy triste", "no me siento mejor"). Una coincidencia pegada a una negada también se niega ("no me siento triste"), y un signo de puntuación corta la negación ("no sé, me siento triste" sí cuenta). `RESISTENCIA` no se niega porque sus frases ya incluyen la negación ("no quiero").
 
 ---
 
@@ -113,7 +113,7 @@ Cada turno del paciente recibe un número de 0 a 10.
 |---|---|
 | `no puedo mas`, `desesperado`, `desesperada`, `ya no tiene caso` | 9 |
 | `angustia`, `miedo` | 7 |
-| `ansioso`, `ansiosa`, `estres` | 6 |
+| `ansioso`, `ansiosa`, `estres`, `estresado`, `estresada` | 6 |
 | `preocupado`, `preocupada`, `triste` | 5 |
 | `problemas para` | 4 |
 
@@ -182,7 +182,7 @@ PACIENTE: Creo que puedo intentarlo, me siento mejor al hablarlo.
 Turnos analizados:     6
 Turnos del terapeuta:  3 (1 pregunta, 1 reflexion, 1 afirmacion)
 Turnos del paciente:   3 (1 resistencia, 1 relato emocional, 1 cambio positivo)
-Intensidad emocional:  6 -> 2 (tendencia descendente)
+Intensidad emocional:  5 -> 2 (tendencia descendente)
 Indicador de alianza:  Favorable
 Alertas:               Resistencia detectada en turno 4, resuelta en turno 6
 ```
@@ -203,7 +203,7 @@ PACIENTE: Me siento mal @ hoy.
 | 1 | `P02` Se esperaba ':' después del hablante |
 | 2 | `P01` Se esperaba TERAPEUTA o PACIENTE |
 | 3 | `P03` El turno no tiene texto |
-| 4 | `L01` Carácter inesperado '@' (columna 17) |
+| 4 | `L01` Carácter inesperado '@' (columna 25) |
 
 ---
 

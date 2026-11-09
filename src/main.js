@@ -32,11 +32,20 @@ analizar.addEventListener("click", () => {
   if (contenido === "") {
     mostrarMensaje("Primero carga un archivo.");
     return;
-  } 
-  
-  const { tokens, errores } = tokenizar(contenido);
+  }
+
+  // 1. Análisis léxico y sintáctico
+  const lex = tokenizar(contenido);
+  const sint = parsear(lex.tokens);
+
+  // 2. Unir errores de ambas fases y ordenarlos por posición
+  const errores = [...lex.errores, ...sint.errores].sort(
+    (a, b) => a.linea - b.linea || a.columna - b.columna
+  );
+
   resultados.textContent = "";
 
+  // 3. Si hay errores, mostrarlos y no seguir
   if (errores.length > 0) {
     const lista = document.createElement("ul");
     errores.forEach(e => {
@@ -45,17 +54,34 @@ analizar.addEventListener("click", () => {
       lista.appendChild(li);
     });
     resultados.appendChild(lista);
+    return;
   }
 
+  // 4. Análisis semántico
+  const sem = interpretar(sint.turnos);
+
+  if (sem.errores.length > 0) {
+    mostrarMensaje(sem.errores[0].mensaje);
+    return;
+  }
+
+  // 5. Tabla de turnos interpretados
   const tabla = document.createElement("table");
-  tabla.innerHTML = "<tr><th>Tipo</th><th>Valor</th><th>Línea</th><th>Col</th></tr>";
-  tokens.forEach(t => {
+  tabla.innerHTML =
+    "<tr><th>#</th><th>Hablante</th><th>Categoría</th><th>Intensidad</th><th>Evidencia</th></tr>";
+  sem.turnos.forEach(t => {
     const fila = tabla.insertRow();
-    [t.tipo, t.valor, t.linea, t.columna].forEach(dato => {
-      fila.insertCell().textContent = dato;
-    });
+    [t.numero, t.hablante, t.categoria, t.intensidad ?? "-", t.evidencia.join(", ")]
+      .forEach(dato => { fila.insertCell().textContent = dato; });
   });
   resultados.appendChild(tabla);
+
+  // 6. Advertencias (turnos sin clasificar)
+  if (sem.advertencias.length > 0) {
+    const aviso = document.createElement("p");
+    aviso.textContent = `${sem.advertencias.length} turno(s) sin clasificar.`;
+    resultados.appendChild(aviso);
+  }
 });
 
 menuItems.forEach(item => {
