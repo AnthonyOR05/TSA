@@ -60,6 +60,17 @@ const CATALOGO = {
       "no puedo más",
       "desesperado",
       "desesperada",
+      "ansiedad",
+      "nervioso",
+      "nerviosa",
+      "tristeza",
+      "llorar",
+      "vacío",
+      "frustrado",
+      "frustrada",
+      "frustración",
+      "culpa",
+      "culpable",
     ],
   },
  
@@ -81,6 +92,37 @@ const CATALOGO = {
     "preocupada": 5,
     "triste": 5,
     "problemas para": 4,
+    "ansiedad": 6,
+    "vacío": 6,
+    "nervioso": 5,
+    "nerviosa": 5,
+    "tristeza": 5,
+    "llorar": 5,
+    "frustrado": 5,
+    "frustrada": 5,
+    "frustración": 5,
+    "culpa": 5,
+    "culpable": 5,
+  },
+ 
+  // ---------- Emociones (para la gráfica "Emociones detectadas") ----------
+  // Cada turno del paciente recibe como máximo UNA emoción: la de la frase
+  // con mayor peso (si hay empate, la que aparece primero). Las negaciones
+  // se respetan igual que en la clasificación.
+  emociones: {
+    ANSIEDAD: [
+      "ansioso", "ansiosa", "ansiedad", "nervioso", "nerviosa",
+      "preocupado", "preocupada", "miedo", "angustia",
+      "estrés", "estresado", "estresada",
+    ],
+    TRISTEZA: ["triste", "tristeza", "llorar", "vacío"],
+    DESESPERANZA: ["desesperado", "desesperada", "no puedo más", "ya no tiene caso"],
+    FRUSTRACION: ["frustrado", "frustrada", "frustración"],
+    CULPA: ["culpa", "culpable"],
+    ESPERANZA: [
+      "creo que puedo", "me siento mejor", "voy a intentar",
+      "quiero intentar", "me ayudó",
+    ],
   },
  
   // Valor que recibe un turno del paciente si no hay palabras con peso
@@ -128,10 +170,16 @@ function prepararCatalogo(cat) {
     pesos[normalizar(frase)] = peso;
   }
  
+  const emociones = {};
+  for (const [emocion, lista] of Object.entries(cat.emociones)) {
+    emociones[emocion] = lista.map(normalizar).sort(porLongitud);
+  }
+ 
   return {
     ...cat,
     frases,
     pesos,
+    emociones,
     intensificadores: cat.intensificadores.map(normalizar),
     negadores: cat.negadores.map(normalizar),
   };

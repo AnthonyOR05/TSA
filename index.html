@@ -37,12 +37,19 @@
 			</nav>
 			<main>
 				<p id="mensaje" class="mensaje" hidden></p>
+				<section id="metadatos">
+					<input id="meta-paciente" placeholder="Paciente (código o iniciales)">
+					<input id="meta-terapeuta" placeholder="Terapeuta">
+					<input id="meta-fecha" type="date">
+					<input id="meta-sesion" placeholder="Sesión #">
+				</section>
 				<pre id="texto-session">
 					<!--Aqui va lo que se leyo del archivo txt-->
 				</pre>
 				<div id="resultados">
 					<!--Muestra los resultados de lo que se leyo, junto con los stats de la sesion, y el diagnostico-->
 				</div>
+				<div id="panel-reporte" hidden></div>
 				<button id="reporte" disabled>
 					<span>Exportar reporte (PDF)</span>
 				</button>
@@ -52,6 +59,8 @@
 	<script src="./src/parser.js"></script>
 	<script src="./src/catalogs.js"></script>
 	<script src="./src/semantic.js"></script>
+	<script src="./src/metrics.js"></script>
+	<script src="./src/report.js"></script>
 	<script src="./src/main.js"></script>
 	</body>
 </html>

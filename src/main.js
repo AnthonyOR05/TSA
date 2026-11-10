@@ -1,14 +1,55 @@
+// ============================================================
+// main.js - Conecta la página con el intérprete
+// ============================================================
+
+// ---------- Elementos de la página ----------
 const input_archivo = document.getElementById("input-archivo");
 const cargartxt = document.getElementById("cargartxt");
 const analizar = document.getElementById("analizar");
 const texto_session = document.getElementById("texto-session");
 const resultados = document.getElementById("resultados");
+const panelReporte = document.getElementById("panel-reporte");
 const reporte = document.getElementById("reporte");
+const mensaje = document.getElementById("mensaje");
 const menuItems = document.querySelectorAll(".nav-item");
 
-//variable que guarda lo que se lee del txt
-let contenido = "";
+const metaPaciente = document.getElementById("meta-paciente");
+const metaTerapeuta = document.getElementById("meta-terapeuta");
+const metaFecha = document.getElementById("meta-fecha");
+const metaSesion = document.getElementById("meta-sesion");
 
+// ---------- Estado ----------
+let contenido = "";        // texto del archivo cargado
+let ultimoReporte = "";    // texto del último reporte generado (para exportar)
+
+// La fecha empieza en el día de hoy (hora local)
+metaFecha.value = new Date().toLocaleDateString("en-CA");
+
+// ---------- Utilidades ----------
+function mostrarMensaje(texto) {
+  mensaje.textContent = texto;
+  mensaje.hidden = false;
+}
+
+function limpiarResultados() {
+  resultados.textContent = "";
+  panelReporte.textContent = "";
+  panelReporte.hidden = true;
+  reporte.disabled = true;
+  ultimoReporte = "";
+}
+
+function mostrarErrores(errores) {
+  const lista = document.createElement("ul");
+  errores.forEach((e) => {
+    const li = document.createElement("li");
+    li.textContent = `${e.codigo} (línea ${e.linea}, columna ${e.columna}): ${e.mensaje}`;
+    lista.appendChild(li);
+  });
+  resultados.appendChild(lista);
+}
+
+// ---------- Cargar archivo ----------
 cargartxt.addEventListener("click", () => {
   input_archivo.click(); // dispara el input oculto
 });
@@ -20,73 +61,73 @@ input_archivo.addEventListener("change", async () => {
   contenido = await archivo.text();
   texto_session.textContent = contenido;
   mensaje.hidden = true;
-  resultados.textContent = ""; // limpia resultados anteriores
+  limpiarResultados();
 });
 
-function mostrarMensaje(texto) {
-  mensaje.textContent = texto;
-  mensaje.hidden = false;
-}
-
+// ---------- Analizar ----------
 analizar.addEventListener("click", () => {
   if (contenido === "") {
     mostrarMensaje("Primero carga un archivo.");
     return;
   }
 
-  // 1. Análisis léxico y sintáctico
+  mensaje.hidden = true;
+  limpiarResultados();
+
+  // 1. Léxico y sintáctico
   const lex = tokenizar(contenido);
   const sint = parsear(lex.tokens);
 
-  // 2. Unir errores de ambas fases y ordenarlos por posición
+  // 2. Si hay errores, mostrarlos y no seguir
   const errores = [...lex.errores, ...sint.errores].sort(
     (a, b) => a.linea - b.linea || a.columna - b.columna
   );
-
-  resultados.textContent = "";
-
-  // 3. Si hay errores, mostrarlos y no seguir
   if (errores.length > 0) {
-    const lista = document.createElement("ul");
-    errores.forEach(e => {
-      const li = document.createElement("li");
-      li.textContent = `${e.codigo} (línea ${e.linea}, columna ${e.columna}): ${e.mensaje}`;
-      lista.appendChild(li);
-    });
-    resultados.appendChild(lista);
+    mostrarErrores(errores);
     return;
   }
 
-  // 4. Análisis semántico
+  // 3. Semántico
   const sem = interpretar(sint.turnos);
-
   if (sem.errores.length > 0) {
     mostrarMensaje(sem.errores[0].mensaje);
     return;
   }
 
-  // 5. Tabla de turnos interpretados
-  const tabla = document.createElement("table");
-  tabla.innerHTML =
-    "<tr><th>#</th><th>Hablante</th><th>Categoría</th><th>Intensidad</th><th>Evidencia</th></tr>";
-  sem.turnos.forEach(t => {
-    const fila = tabla.insertRow();
-    [t.numero, t.hablante, t.categoria, t.intensidad ?? "-", t.evidencia.join(", ")]
-      .forEach(dato => { fila.insertCell().textContent = dato; });
-  });
-  resultados.appendChild(tabla);
+  // 4. Métricas y reporte
+  const metadatos = {
+    paciente: metaPaciente.value.trim(),
+    terapeuta: metaTerapeuta.value.trim(),
+    fecha: metaFecha.value,
+    sesion: metaSesion.value.trim(),
+  };
+  const metricas = calcularMetricas(sem.turnos, sem.advertencias, metadatos);
+  ultimoReporte = generarTextoReporte(metricas);
 
-  // 6. Advertencias (turnos sin clasificar)
-  if (sem.advertencias.length > 0) {
-    const aviso = document.createElement("p");
-    aviso.textContent = `${sem.advertencias.length} turno(s) sin clasificar.`;
-    resultados.appendChild(aviso);
-  }
+  // 5. Mostrar: reporte visual abajo, detalle por turno en la tarjeta derecha
+  renderReporte(panelReporte, metricas, ultimoReporte);
+  panelReporte.hidden = false;
+  reporte.disabled = false;
 });
 
-menuItems.forEach(item => {
+// ---------- Exportar el reporte (.txt) ----------
+reporte.addEventListener("click", () => {
+  if (ultimoReporte === "") return;
+
+  const blob = new Blob([ultimoReporte], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const enlace = document.createElement("a");
+  const numero = metaSesion.value.trim() || "sin-numero";
+  enlace.href = url;
+  enlace.download = `reporte-sesion-${numero}.txt`;
+  enlace.click();
+  URL.revokeObjectURL(url);
+});
+
+// ---------- Menú lateral ----------
+menuItems.forEach((item) => {
   item.addEventListener("click", () => {
-    menuItems.forEach(i => i.classList.remove("active"));
+    menuItems.forEach((i) => i.classList.remove("active"));
     item.classList.add("active");
   });
 });

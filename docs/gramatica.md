@@ -124,7 +124,11 @@ Cada turno del paciente recibe un número de 0 a 10.
 | `CAMBIO_POSITIVO` | 2 |
 | `SIN_CLASIFICAR` | 0 |
 
-**Tendencia:** se compara la intensidad del primer turno del paciente con la del último: si baja, es `descendente`; si sube, `ascendente`; si es igual, `estable`.
+**Tendencia:** se compara la intensidad del primer turno del paciente con la del último: si baja, es `descendente`; si sube, `ascendente`; si es igual, `estable`. Solo cuentan los turnos del paciente que se pudieron clasificar (un turno `SIN_CLASIFICAR` no entra en la serie).
+
+### Emoción detectada
+
+Cada turno clasificado del paciente recibe como máximo una emoción: `ANSIEDAD`, `TRISTEZA`, `DESESPERANZA`, `FRUSTRACION`, `CULPA` o `ESPERANZA`. Se elige la de la frase con mayor peso en la tabla de intensidad (si hay empate, la que aparece primero) y se respeta la negación. Si ninguna frase coincide, el turno no tiene emoción. Las frases de cada emoción están en `catalogs.js`.
 
 ---
 

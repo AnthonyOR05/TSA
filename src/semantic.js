@@ -1,5 +1,20 @@
+// ============================================================
+// semantic.js - Analizador semántico de TSA
 // Interpreta cada turno: le asigna una categoría y, si es del
 // paciente, una intensidad emocional (0 a 10).
+//
+// Requiere, en este orden: lexer.js, parser.js, catalogs.js
+//
+// Uso:  const { turnos, advertencias, errores } = interpretar(turnosDelParser);
+//
+// Turno interpretado:
+//   { numero, hablante, texto, linea, categoria, intensidad, evidencia }
+//   - intensidad es null para el terapeuta
+//   - evidencia: frases del diccionario que justifican la categoría
+// ============================================================
+
+// ---------- Utilidades ----------
+
 // Convierte los tokens del turno en una lista de ítems comparables.
 // Palabra: { w: "triste", signo: false }   Signo: { signo: true, valor: "," }
 function prepararItems(elementos) {
@@ -145,6 +160,34 @@ function calcularIntensidad(items, categoria, rangosNegados, cat) {
   return Math.min(10, valor);
 }
 
+// ---------- Emoción (solo paciente) ----------
+
+// Devuelve { emocion, frase } (ej. ANSIEDAD, "preocupado") o null.
+// Gana la frase de mayor peso; si hay empate, la primera que aparece.
+function detectarEmocion(items, categoria, rangosNegados, cat) {
+  if (categoria === "SIN_CLASIFICAR") return null;
+
+  let mejor = null;
+  for (const [emocion, frases] of Object.entries(cat.emociones)) {
+    for (const m of buscarFrases(items, frases)) {
+      const enRangoNegado = rangosNegados.some(
+        ([ini, fin]) => m.inicio >= ini && m.inicio <= fin
+      );
+      if (enRangoNegado || negadoPorPalabra(items, m.inicio, cat)) continue;
+
+      const peso = cat.pesos[m.frase] ?? 0;
+      if (
+        !mejor ||
+        peso > mejor.peso ||
+        (peso === mejor.peso && m.inicio < mejor.inicio)
+      ) {
+        mejor = { emocion, peso, inicio: m.inicio, frase: m.frase };
+      }
+    }
+  }
+  return mejor ? { emocion: mejor.emocion, frase: mejor.frase } : null;
+}
+
 // ---------- Función principal ----------
 
 function interpretar(turnos) {
@@ -173,6 +216,11 @@ function interpretar(turnos) {
         ? calcularIntensidad(items, categoria, rangosNegados, cat)
         : null;
 
+    const deteccion =
+      turno.hablante === "PACIENTE"
+        ? detectarEmocion(items, categoria, rangosNegados, cat)
+        : null;
+
     resultado.push({
       numero: turno.numero,
       hablante: turno.hablante,
@@ -180,6 +228,8 @@ function interpretar(turnos) {
       linea: turno.linea,
       categoria,
       intensidad,
+      emocion: deteccion ? deteccion.emocion : null,
+      evidenciaEmocion: deteccion ? deteccion.frase : null,
       evidencia,
     });
 

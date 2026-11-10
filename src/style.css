@@ -163,3 +163,25 @@ main {
     grid-template-columns: 1fr;
   }
 }
+
+#panel-reporte {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bloque {
+  padding: 18px 20px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+.bloque h3 { font-size: 1rem; margin-bottom: 12px; }
+  #panel-reporte table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  #panel-reporte th, #panel-reporte td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--borde);
+    text-align: left;
+}
+.nota { color: #6b7194; margin-top: 8px; }
+.aviso-clinico { font-size: 0.85rem; color: #6b7194; }
