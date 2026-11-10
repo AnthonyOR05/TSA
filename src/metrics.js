@@ -21,6 +21,16 @@ const ETIQUETAS = {
   SIN_CLASIFICAR: "sin clasificar",
 };
 
+const ETIQUETAS_PLURAL = {
+  PREGUNTA: "preguntas",
+  REFLEXION: "reflexiones",
+  AFIRMACION: "afirmaciones",
+  RESISTENCIA: "resistencias",
+  RELATO_EMOCIONAL: "relatos emocionales",
+  CAMBIO_POSITIVO: "cambios positivos",
+  SIN_CLASIFICAR: "sin clasificar",
+};
+
 const ETIQUETAS_EMOCION = {
   ANSIEDAD: "Ansiedad",
   TRISTEZA: "Tristeza",
@@ -185,7 +195,7 @@ function calcularMetricas(turnos, advertencias, metadatos) {
 function resumenCategorias(categorias) {
   const partes = Object.entries(categorias)
     .filter(([, v]) => v.n > 0)
-    .map(([c, v]) => `${v.n} ${ETIQUETAS[c]}`);
+    .map(([c, v]) => `${v.n} ${v.n === 1 ? ETIQUETAS[c] : ETIQUETAS_PLURAL[c]}`);
   return partes.length > 0 ? partes.join(", ") : "sin turnos";
 }
 

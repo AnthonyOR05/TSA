@@ -1,3 +1,4 @@
+/* ============ Variables (cambia los colores solo aquí) ============ */
 :root {
   --azul-oscuro: #0d1330;
   --azul-activo: #2f4fb8;
@@ -6,9 +7,16 @@
   --tarjeta: #ffffff;
   --texto: #1b1f3b;
   --texto-claro: #c9cdea;
+  --texto-suave: #6b7194;
   --borde: #d9dcee;
   --verde: #1f7a4d;
+  --rojo: #c62828;
   --radio: 12px;
+}
+
+/* El atributo hidden siempre oculta, aunque el elemento tenga display */
+[hidden] {
+  display: none !important;
 }
 
 /* ============ Base ============ */
@@ -31,6 +39,10 @@ button {
   font-family: inherit;
   font-size: 0.95rem;
   cursor: pointer;
+}
+
+h2 {
+  font-size: 1rem;
 }
 
 /* ============ Header ============ */
@@ -69,6 +81,7 @@ header button:hover {
 /* ============ Barra lateral ============ */
 #barra-lat {
   width: 230px;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -95,8 +108,11 @@ header button:hover {
 }
 
 /* ============ Contenido principal ============ */
+/* Dos columnas. Lo que debe ir de lado a lado ocupa una columna;
+   lo demás ocupa las dos (grid-column: 1 / -1). */
 main {
   flex: 1;
+  min-width: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
@@ -104,36 +120,285 @@ main {
   padding: 24px;
 }
 
-.mensaje {
+.mensaje,
+#metadatos,
+#panel-reporte,
+#reporte {
   grid-column: 1 / -1;
-  padding: 10px 14px;
-  border-radius: 8px;
-  background: #fdecec;
-  color: #c62828;
-  border: 1px solid #f5b5b5;
 }
 
-#texto-session,
-#resultados {
-  min-height: 400px;
-  padding: 20px;
+/* ============ 1. Avisos y errores ============ */
+.mensaje {
+  padding: 12px 16px;
+  background: #fdecec;
+  color: var(--rojo);
+  border: 1px solid #f5b5b5;
+  border-radius: var(--radio);
+}
+
+.mensaje ul {
+  margin-top: 6px;
+  padding-left: 20px;
+}
+
+/* ============ 2. Barra de información de la sesión ============ */
+#metadatos {
+  padding: 14px 20px 18px;
   background: var(--tarjeta);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
 }
 
-/* El texto de la sesión conserva saltos de línea y se ve como código */
-#texto-session {
+#metadatos h2 {
+  margin-bottom: 10px;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.campos label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.campos input {
+  padding: 9px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--texto);
+  background: white;
+}
+
+.campos input:focus {
+  outline: 2px solid var(--azul-activo);
+  outline-offset: 1px;
+}
+
+.campos input.invalido {
+  border-color: var(--rojo);
+  background: #fff6f6;
+}
+
+/* ============ 3. Tarjetas: sesión cargada y reporte en texto ============ */
+.tarjeta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.tarjeta pre {
+  flex: 1;
+  min-height: 260px;
+  max-height: 560px;
+  overflow: auto;
   font-family: Consolas, "Courier New", monospace;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   line-height: 1.6;
   white-space: pre-wrap;
-  overflow: auto;
+}
+
+/* Texto de ayuda mientras la tarjeta está vacía */
+.tarjeta pre:empty::before {
+  content: "Aquí aparecerá el texto de la sesión.";
+  color: var(--texto-suave);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+#reporte-texto:empty::before {
+  content: "Aquí aparecerá el reporte al realizar el análisis.";
+}
+
+/* ============ 4. Reporte con gráficas (abajo) ============ */
+#panel-reporte {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bloque {
+  padding: 18px 20px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.bloque h3 {
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+}
+
+.bloque h4 {
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+
+.bloque h4 small {
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+/* Tarjetas de resumen */
+.fila-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.tarjeta-dato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  text-align: center;
+  background: white;
+}
+
+.tarjeta-titulo {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.tarjeta-valor {
+  font-size: 1.9rem;
+}
+
+.tarjeta-valor.verde { color: var(--verde); }
+.tarjeta-valor.rojo { color: var(--rojo); }
+.tarjeta-valor.gris { color: var(--texto-suave); }
+
+/* Donas con leyenda */
+.fila-graficas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 22px;
+}
+
+.panel-grafica {
+  min-width: 0;
+  padding: 0 22px;
+}
+
+.panel-grafica:first-child {
+  padding-left: 0;
+}
+
+.panel-grafica + .panel-grafica {
+  border-left: 1px solid var(--borde);
+}
+
+.dona-caja {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.dona-svg {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+}
+
+.leyenda {
+  flex: 1;
+  min-width: 190px;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.leyenda li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2px 10px;
+}
+
+.leyenda .pct {
+  font-weight: 600;
+}
+
+.leyenda .evidencia {
+  grid-column: 2 / -1;
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+
+.punto {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* Evolución emocional */
+.panel-evolucion {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--borde);
+}
+
+.evo-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.leyenda-evo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.grafica {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.alertas {
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.nota {
+  margin-top: 8px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.aviso-cobertura {
+  color: #b26a00;
+  font-size: 0.9rem;
+}
+
+.aviso-clinico {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
 }
 
 /* ============ Botón exportar ============ */
 #reporte {
-  grid-column: 1 / -1; /* ocupa todo el ancho de la fila */
   justify-self: start;
   padding: 12px 22px;
   border: none;
@@ -142,8 +407,13 @@ main {
   color: white;
 }
 
-#reporte:hover {
+#reporte:hover:not(:disabled) {
   filter: brightness(1.1);
+}
+
+#reporte:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 /* ============ Pantallas pequeñas ============ */
@@ -162,26 +432,17 @@ main {
   main {
     grid-template-columns: 1fr;
   }
+  .fila-graficas {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .panel-grafica,
+  .panel-grafica:first-child {
+    padding: 0;
+  }
+  .panel-grafica + .panel-grafica {
+    border-left: none;
+    border-top: 1px solid var(--borde);
+    padding-top: 22px;
+  }
 }
-
-#panel-reporte {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.bloque {
-  padding: 18px 20px;
-  background: var(--tarjeta);
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-}
-.bloque h3 { font-size: 1rem; margin-bottom: 12px; }
-  #panel-reporte table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  #panel-reporte th, #panel-reporte td {
-    padding: 6px 8px;
-    border-bottom: 1px solid var(--borde);
-    text-align: left;
-}
-.nota { color: #6b7194; margin-top: 8px; }
-.aviso-clinico { font-size: 0.85rem; color: #6b7194; }

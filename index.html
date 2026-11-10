@@ -1,66 +1,73 @@
-<!DOCTYPE html>	
+<!DOCTYPE html>
 <html lang="es">
-	<head>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-		<link rel="stylesheet" href="./src/style.css">
-		<title>TSA - Therapy Session Analyzer</title>
-	</head>
-	<body>
-		<input type="file" id="input-archivo" accept=".txt,.tsa" hidden>
-		<header>
-			<h1>Analizador de Sesión de Terapia</h1>
-			<button id="cargartxt">
-				<span>Cargar Archivo (.txt)</span>
-			</button>
-			<button id="analizar">
-				<span>Realizar Análisis</span>
-			</button>
-		</header>
-		<div id="contenido">
-			<nav id="barra-lat" class="nav-list">
-				<button class="nav-item active" id="inicio">
-					<span>Inicio</span>
-				</button>
-				<button class="nav-item" id="historial">
-					<span>Historial de sesiones</span>
-				</button>
-				<button class="nav-item" id="pacientes">
-					<span>Pacientes</span>
-				</button>
-				<button class="nav-item" id="reportes">
-					<span>Reportes</span>
-				</button>
-				<button class="nav-item" id="ayuda">
-					<span>Ayuda</span>
-				</button>
-			</nav>
-			<main>
-				<p id="mensaje" class="mensaje" hidden></p>
-				<section id="metadatos">
-					<input id="meta-paciente" placeholder="Paciente (código o iniciales)">
-					<input id="meta-terapeuta" placeholder="Terapeuta">
-					<input id="meta-fecha" type="date">
-					<input id="meta-sesion" placeholder="Sesión #">
-				</section>
-				<pre id="texto-session">
-					<!--Aqui va lo que se leyo del archivo txt-->
-				</pre>
-				<div id="resultados">
-					<!--Muestra los resultados de lo que se leyo, junto con los stats de la sesion, y el diagnostico-->
-				</div>
-				<div id="panel-reporte" hidden></div>
-				<button id="reporte" disabled>
-					<span>Exportar reporte (PDF)</span>
-				</button>
-			</main>
-		</div>
-	<script src="./src/lexer.js"></script>
-	<script src="./src/parser.js"></script>
-	<script src="./src/catalogs.js"></script>
-	<script src="./src/semantic.js"></script>
-	<script src="./src/metrics.js"></script>
-	<script src="./src/report.js"></script>
-	<script src="./src/main.js"></script>
-	</body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>TSA - Therapy Session Analyzer</title>
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+    <header>
+        <h1>Analizador de Sesión de Terapia</h1>
+        <input type="file" id="input-archivo" accept=".txt,.tsa" hidden>
+        <button id="cargartxt">Cargar Archivo</button>
+        <button id="analizar">Realizar Análisis</button>
+    </header>
+
+    <div id="contenido">
+        <nav id="barra-lat" class="nav-list">
+            <button class="nav-item active" id="inicio">Inicio</button>
+            <button class="nav-item" id="historial">Historial de sesiones</button>
+            <button class="nav-item" id="pacientes">Pacientes</button>
+            <button class="nav-item" id="reportes">Reportes</button>
+            <button class="nav-item" id="ayuda">Ayuda</button>
+        </nav>
+
+        <main>
+            <!-- 1. Avisos y errores (arriba de todo) -->
+            <div id="mensaje" class="mensaje" role="alert" hidden></div>
+
+            <!-- 2. Barra con la información de la sesión -->
+            <section id="metadatos">
+                <h2>Información de la sesión</h2>
+                <div class="campos">
+                    <label>Paciente
+                        <input id="meta-paciente" placeholder="Código o iniciales">
+                    </label>
+                    <label>Terapeuta
+                        <input id="meta-terapeuta" placeholder="Nombre del terapeuta">
+                    </label>
+                    <label>Fecha
+                        <input id="meta-fecha" type="date">
+                    </label>
+                    <label>Sesión #
+                        <input id="meta-sesion" type="number" min="1" placeholder="1">
+                    </label>
+                </div>
+            </section>
+
+            <!-- 3. Izquierda: lo que se cargó. Derecha: reporte en texto -->
+            <section class="tarjeta">
+                <h2>Sesión cargada</h2>
+                <pre id="texto-session"></pre>
+            </section>
+            <section class="tarjeta">
+                <h2>Reporte en texto</h2>
+                <pre id="reporte-texto"></pre>
+            </section>
+
+            <!-- 4. Todo lo demás, abajo -->
+            <div id="panel-reporte" hidden></div>
+            <button id="reporte" disabled>Exportar reporte (.pdf)</button>
+        </main>
+    </div>
+
+    <script src="./src/lexer.js"></script>
+    <script src="./src/parser.js"></script>
+    <script src="./src/catalogs.js"></script>
+    <script src="./src/semantic.js"></script>
+    <script src="./src/metrics.js"></script>
+    <script src="./src/report.js"></script>
+    <script src="./src/main.js"></script>
+</body>
 </html>
