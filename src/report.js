@@ -104,7 +104,7 @@ function crearGraficaIntensidad(serie) {
   if (serie.length === 0) return el("p", "nota", "Sin datos suficientes.");
 
   const W = 900, H = 270;
-  const mIzq = 70, mDer = 20, mSup = 16, mInf = 44;
+  const mIzq = 84, mDer = 20, mSup = 16, mInf = 56;
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "grafica", role: "img" });
   const y = (v) => mSup + (H - mSup - mInf) * (1 - v / 10);
 
@@ -120,8 +120,8 @@ function crearGraficaIntensidad(serie) {
 
   // Título del eje vertical
   const tituloY = svgEl("text", {
-    x: 16, y: (mSup + H - mInf) / 2, "text-anchor": "middle", "font-size": 12, fill: "#6b7194",
-    transform: `rotate(-90 16 ${(mSup + H - mInf) / 2})`,
+    x: 14, y: (mSup + H - mInf) / 2, "text-anchor": "middle", "font-size": 12, fill: "#6b7194",
+    transform: `rotate(-90 14 ${(mSup + H - mInf) / 2})`,
   });
   tituloY.textContent = "Intensidad";
   svg.appendChild(tituloY);
@@ -156,7 +156,7 @@ function crearGraficaIntensidad(serie) {
 
     if (idx % paso === 0) {
       const et = svgEl("text", {
-        x: x(p.turno), y: H - mInf + 18, "text-anchor": "middle", "font-size": 12, fill: "#6b7194",
+        x: x(p.turno), y: H - mInf + 24, "text-anchor": "middle", "font-size": 12, fill: "#6b7194",
       });
       et.textContent = p.turno;
       svg.appendChild(et);
@@ -165,7 +165,7 @@ function crearGraficaIntensidad(serie) {
 
   // Título del eje horizontal
   const tituloX = svgEl("text", {
-    x: (mIzq + W - mDer) / 2, y: H - 6, "text-anchor": "middle", "font-size": 12, fill: "#1b1f3b",
+    x: (mIzq + W - mDer) / 2, y: H - 8, "text-anchor": "middle", "font-size": 12, fill: "#1b1f3b",
   });
   tituloX.textContent = "Turno de la sesión";
   svg.appendChild(tituloX);
