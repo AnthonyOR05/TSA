@@ -10,7 +10,6 @@ const texto_session = document.getElementById("texto-session");
 const reporteTexto = document.getElementById("reporte-texto");
 const panelReporte = document.getElementById("panel-reporte");
 const reportePdf = document.getElementById("reporte-pdf");
-const btnGuardar = document.getElementById("guardar-historial");
 const hojaImpresion = document.getElementById("hoja-impresion");
 const mensaje = document.getElementById("mensaje");
 const menuItems = document.querySelectorAll(".nav-item");
@@ -23,6 +22,10 @@ const metaSesion = document.getElementById("meta-sesion");
 // Vista del historial
 const vistaInicio = document.getElementById("vista-inicio");
 const vistaHistorial = document.getElementById("vista-historial");
+const vistaPacientes = document.getElementById("vista-pacientes");
+const filtroPacientes = document.getElementById("filtro-pacientes");
+const listaPacientes = document.getElementById("lista-pacientes");
+const detallePaciente = document.getElementById("detalle-paciente");
 const vistaAyuda = document.getElementById("vista-ayuda");
 const mensajeHistorial = document.getElementById("mensaje-historial");
 const listaHistorial = document.getElementById("lista-historial");
@@ -88,7 +91,6 @@ function limpiarResultados() {
   panelReporte.textContent = "";
   panelReporte.hidden = true;
   reportePdf.disabled = true;
-  btnGuardar.disabled = true;
   ultimoReporte = "";
   ultimosMetadatos = null;
   ultimasMetricas = null;
@@ -99,12 +101,16 @@ function limpiarResultados() {
 function mostrarVista(nombre) {
   vistaInicio.hidden = nombre !== "inicio";
   vistaHistorial.hidden = nombre !== "historial";
+  vistaPacientes.hidden = nombre !== "pacientes";
   vistaAyuda.hidden = nombre !== "ayuda";
   menuItems.forEach((i) => i.classList.toggle("active", i.dataset.vista === nombre));
 
   if (nombre === "historial") {
     ocultarMensaje(mensajeHistorial);
     renderHistorial();
+  }
+  if (nombre === "pacientes") {
+    renderPacientes();
   }
   window.scrollTo({ top: 0 });
 }
@@ -210,7 +216,9 @@ analizar.addEventListener("click", () => {
   ultimosMetadatos = metadatos;
   ultimasMetricas = metricas;
   reportePdf.disabled = false;
-  btnGuardar.disabled = false;
+
+  // El análisis terminó correctamente: guardar la sesión automáticamente.
+  guardarSesionAutomatica();
 });
 
 // ---------- Exportar el reporte (PDF) ----------
@@ -250,38 +258,50 @@ reportePdf.addEventListener("click", () => {
 // Historial de sesiones (las funciones de datos están en history.js)
 // ============================================================
 
-// ---------- Guardar la sesión actual ----------
-btnGuardar.addEventListener("click", () => {
-  if (ultimasMetricas === null || ultimosMetadatos === null) return;
+// ---------- Guardar automáticamente la sesión actual ----------
+function guardarSesionAutomatica() {
+  if (ultimasMetricas === null || ultimosMetadatos === null || ultimoReporte === "") return;
 
   const registro = crearRegistro(ultimosMetadatos, ultimasMetricas, ultimoReporte);
 
+  // La clave actual identifica una sesión por paciente + número de sesión.
+  // Si ya existe, se solicita confirmación antes de reemplazarla.
   if (
     historialExiste(registro) &&
     !confirm(
       `Ya hay guardada la sesión ${registro.metadatos.sesion} del paciente ` +
-        `${registro.metadatos.paciente}. ¿Quieres reemplazarla?`
+        `${registro.metadatos.paciente}. ¿Quieres reemplazarla con este análisis?`
     )
   ) {
+    mostrarMensaje(
+      "El análisis terminó, pero no se modificó el historial porque ya existía esa sesión.",
+      undefined,
+      "ok"
+    );
     return;
   }
 
   try {
     const que = historialGuardar(registro);
+
+    // Mantener actualizadas las vistas si se visitan después.
+    renderPacientes();
+
     mostrarMensaje(
       que === "reemplazada"
-        ? "Sesión reemplazada en el historial."
-        : "Sesión guardada en el historial.",
+        ? "Análisis completado. La sesión existente se actualizó automáticamente en el historial."
+        : "Análisis completado. La sesión se guardó automáticamente en el historial.",
       undefined,
       "ok"
     );
   } catch (e) {
     mostrarMensaje(
-      "No se pudo guardar: el navegador bloqueó el almacenamiento o está lleno. " +
-        "Exporta un respaldo y borra sesiones antiguas."
+      "El análisis terminó, pero no se pudo guardar automáticamente. " +
+        "El navegador pudo bloquear el almacenamiento o este pudo estar lleno. " +
+        "Exporta un respaldo y libera espacio."
     );
   }
-});
+}
 
 // ---------- Mostrar la lista ----------
 function renderHistorial() {
@@ -342,6 +362,106 @@ function renderHistorial() {
 
 filtroPaciente.addEventListener("input", renderHistorial);
 
+
+// ============================================================
+// Pacientes: vista agrupada derivada del mismo historial
+// ============================================================
+
+function renderPacientes() {
+  const filtro = filtroPacientes.value.trim().toLocaleLowerCase("es-MX");
+  const pacientes = historialAgruparPorPaciente().filter((p) =>
+    p.paciente.toLocaleLowerCase("es-MX").includes(filtro)
+  );
+
+  listaPacientes.textContent = "";
+  detallePaciente.textContent = "";
+
+  if (pacientes.length === 0) {
+    listaPacientes.appendChild(
+      el("p", "nota", filtro
+        ? "Ningún paciente coincide con la búsqueda."
+        : "Aún no hay pacientes. Guarda una sesión para que aparezca aquí.")
+    );
+    return;
+  }
+
+  const tabla = document.createElement("table");
+  const cabecera = tabla.createTHead().insertRow();
+  ["Paciente", "Sesiones", "Última sesión", "Acciones"].forEach((h) =>
+    cabecera.appendChild(el("th", null, h))
+  );
+
+  const cuerpo = tabla.createTBody();
+  pacientes.forEach((p) => {
+    const fila = cuerpo.insertRow();
+    fila.insertCell().textContent = p.paciente;
+    fila.insertCell().textContent = String(p.sesiones.length);
+    fila.insertCell().textContent = p.ultimaFecha || "-";
+    const celda = fila.insertCell();
+    const ver = el("button", "chico", "Ver sesiones");
+    ver.addEventListener("click", () => renderDetallePaciente(p));
+    celda.appendChild(ver);
+  });
+
+  listaPacientes.appendChild(tabla);
+  listaPacientes.appendChild(
+    el("p", "nota", `${pacientes.length} paciente(s) encontrado(s).`)
+  );
+}
+
+function renderDetallePaciente(paciente) {
+  detallePaciente.textContent = "";
+
+  const encabezado = document.createElement("div");
+  encabezado.className = "encabezado-paciente";
+  encabezado.appendChild(el("h3", null, `Paciente: ${paciente.paciente}`));
+  encabezado.appendChild(
+    el("p", "nota", `${paciente.sesiones.length} sesión(es) guardada(s).`)
+  );
+  detallePaciente.appendChild(encabezado);
+
+  const tabla = document.createElement("table");
+  const cabecera = tabla.createTHead().insertRow();
+  ["Fecha", "Terapeuta", "Sesión", "Alianza", "Intensidad", "Acción"].forEach((h) =>
+    cabecera.appendChild(el("th", null, h))
+  );
+
+  const cuerpo = tabla.createTBody();
+  paciente.sesiones
+    .slice()
+    .sort((a, b) =>
+      b.metadatos.fecha.localeCompare(a.metadatos.fecha) ||
+      Number(b.metadatos.sesion) - Number(a.metadatos.sesion)
+    )
+    .forEach((r) => {
+      const i = r.metricas.intensidad;
+      const fila = cuerpo.insertRow();
+      [
+        r.metadatos.fecha,
+        r.metadatos.terapeuta,
+        "#" + r.metadatos.sesion,
+        r.metricas.alianza,
+        i.inicial === null
+          ? "-"
+          : i.serie.length < 2
+            ? `${i.inicial} (un solo turno)`
+            : `${i.inicial} → ${i.final} (${i.tendencia})`,
+      ].forEach((dato) => (fila.insertCell().textContent = dato));
+
+      const celda = fila.insertCell();
+      const abrir = el("button", "chico", "Abrir reporte");
+      abrir.addEventListener("click", () => abrirRegistro(r));
+      celda.appendChild(abrir);
+    });
+
+  detallePaciente.appendChild(tabla);
+  const cerrar = el("button", "chico", "Cerrar detalle");
+  cerrar.addEventListener("click", () => (detallePaciente.textContent = ""));
+  detallePaciente.appendChild(cerrar);
+}
+
+filtroPacientes.addEventListener("input", renderPacientes);
+
 // ---------- Abrir una sesión guardada ----------
 function abrirRegistro(r) {
   mostrarVista("inicio");
@@ -367,7 +487,6 @@ function abrirRegistro(r) {
     ultimosMetadatos = { ...r.metadatos };
     ultimasMetricas = r.metricas;
     reportePdf.disabled = false; // se puede volver a exportar a PDF
-    btnGuardar.disabled = true;  // ya está guardada
 
     mostrarMensaje(
       `Mostrando la sesión ${r.metadatos.sesion} de ${r.metadatos.paciente}, guardada en el historial.`,
@@ -386,6 +505,7 @@ function borrarRegistro(r) {
   try {
     historialBorrar(r.id);
     renderHistorial();
+    renderPacientes();
     mostrarMensaje("Sesión borrada del historial.", undefined, "ok", mensajeHistorial);
   } catch (e) {
     mostrarMensaje("No se pudo borrar.", undefined, "error", mensajeHistorial);
@@ -400,6 +520,7 @@ btnVaciarHistorial.addEventListener("click", () => {
   if (!confirm("¿Borrar TODO el historial? Esta acción no se puede deshacer.")) return;
   historialVaciar();
   renderHistorial();
+  renderPacientes();
   mostrarMensaje("Historial borrado.", undefined, "ok", mensajeHistorial);
 });
 
@@ -427,6 +548,7 @@ inputImportar.addEventListener("change", async () => {
   try {
     const r = historialImportarJSON(await archivo.text());
     renderHistorial();
+    renderPacientes();
     mostrarMensaje(
       `Importación terminada: ${r.nuevas} nueva(s), ${r.actualizadas} actualizada(s), ${r.omitidas} omitida(s).`,
       undefined,

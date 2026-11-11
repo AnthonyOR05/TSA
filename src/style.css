@@ -750,3 +750,39 @@ td button.chico:hover {
     padding-top: 22px;
   }
 }
+
+
+/* ============ Pacientes ============ */
+#vista-pacientes > * {
+  grid-column: 1 / -1;
+}
+#lista-pacientes,
+#detalle-paciente {
+  overflow-x: auto;
+}
+#lista-pacientes table,
+#detalle-paciente table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+#lista-pacientes th,
+#lista-pacientes td,
+#detalle-paciente th,
+#detalle-paciente td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+  white-space: nowrap;
+}
+#lista-pacientes th,
+#detalle-paciente th {
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+#detalle-paciente .encabezado-paciente {
+  margin-bottom: 12px;
+}
+#detalle-paciente > button {
+  margin-top: 14px;
+}

@@ -188,3 +188,49 @@ function historialImportarJSON(texto) {
   historialEscribir(lista);
   return resultado;
 }
+
+// ============================================================
+// PACIENTES: agrupación derivada del historial existente
+// Agregar al final de history.js. No crea otro almacenamiento.
+// ============================================================
+
+// Normaliza espacios y mayúsculas para que "p001", "P001" y " P001 "
+// se agrupen como el mismo identificador.
+function normalizarClavePaciente(valor) {
+  return String(valor || "")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLocaleLowerCase("es-MX");
+}
+
+// Devuelve pacientes agrupados y sus sesiones.
+// Cada objeto tiene: paciente, clave, sesiones y ultimaFecha.
+function historialAgruparPorPaciente() {
+  const grupos = new Map();
+
+  historialLeer().forEach((registro) => {
+    const nombre = String(registro.metadatos.paciente || "").trim();
+    const clave = normalizarClavePaciente(nombre);
+    if (!clave) return;
+
+    if (!grupos.has(clave)) {
+      grupos.set(clave, {
+        paciente: nombre,
+        clave,
+        sesiones: [],
+        ultimaFecha: registro.metadatos.fecha || "",
+      });
+    }
+
+    const grupo = grupos.get(clave);
+    grupo.sesiones.push(registro);
+
+    if (registro.metadatos.fecha > grupo.ultimaFecha) {
+      grupo.ultimaFecha = registro.metadatos.fecha;
+    }
+  });
+
+  return Array.from(grupos.values()).sort((a, b) =>
+    a.paciente.localeCompare(b.paciente, "es-MX", { sensitivity: "base" })
+  );
+}

@@ -18,12 +18,11 @@
         <nav id="barra-lat" class="nav-list">
             <button class="nav-item active" id="inicio" data-vista="inicio">Inicio</button>
             <button class="nav-item" id="historial" data-vista="historial">Historial de sesiones</button>
-            <button class="nav-item" id="pacientes" disabled title="Próximamente">Pacientes</button>
+            <button class="nav-item" id="pacientes" data-vista="pacientes">Pacientes</button>
             <button class="nav-item" id="ayuda" data-vista="ayuda">Ayuda</button>
         </nav>
 
         <main id="vista-inicio">
-            <!-- Encabezado que solo aparece al imprimir / exportar a PDF -->
             <section id="hoja-impresion" hidden>
                 <h1>Reporte de sesión terapéutica</h1>
                 <p class="sub">Generado con TSA el <span id="imp-generado"></span></p>
@@ -38,10 +37,8 @@
                 </table>
             </section>
 
-            <!-- 1. Avisos y errores (arriba de todo) -->
             <div id="mensaje" class="mensaje" role="alert" hidden></div>
 
-            <!-- 2. Barra con la información de la sesión -->
             <section id="metadatos">
                 <h2>Información de la sesión</h2>
                 <div class="campos">
@@ -60,7 +57,6 @@
                 </div>
             </section>
 
-            <!-- 3. Izquierda: lo que se cargó. Derecha: reporte en texto -->
             <section class="tarjeta" id="tarjeta-sesion">
                 <h2>Sesión cargada</h2>
                 <pre id="texto-session"></pre>
@@ -70,24 +66,17 @@
                 <pre id="reporte-texto"></pre>
             </section>
 
-            <!-- 4. Todo lo demás, abajo -->
             <div id="panel-reporte" hidden></div>
             <div class="acciones">
                 <button id="reporte-pdf" disabled>Exportar reporte (PDF)</button>
-                <button id="guardar-historial" class="secundario" disabled>Guardar en historial</button>
             </div>
         </main>
 
-        <!-- Vista del historial de sesiones -->
         <main id="vista-historial" hidden>
             <div id="mensaje-historial" class="mensaje" role="alert" hidden></div>
-
             <section class="bloque">
                 <h2>Historial de sesiones</h2>
-                <p class="nota">
-                    Se guarda solo en este navegador y este equipo. Incluye los datos de la sesión y su
-                    reporte, pero <strong>no la conversación</strong>.
-                </p>
+                <p class="nota">Se guarda solo en este navegador y este equipo. Incluye los datos de la sesión y su reporte, pero <strong>no la conversación</strong>.</p>
                 <div class="herramientas-historial">
                     <input id="filtro-paciente" placeholder="Filtrar por paciente">
                     <button id="exportar-historial" class="secundario">Exportar respaldo (.json)</button>
@@ -96,13 +85,25 @@
                     <input type="file" id="input-importar" accept=".json,application/json" hidden>
                 </div>
             </section>
+            <section class="bloque"><div id="lista-historial"></div></section>
+        </main>
 
+        <main id="vista-pacientes" hidden>
             <section class="bloque">
-                <div id="lista-historial"></div>
+                <h2>Pacientes</h2>
+                <p class="nota">Los pacientes se generan automáticamente a partir del identificador registrado en cada sesión. No se crea un registro independiente.</p>
+                <div class="herramientas-historial">
+                    <input id="filtro-pacientes" placeholder="Buscar paciente por código o nombre">
+                </div>
+            </section>
+            <section class="bloque">
+                <div id="lista-pacientes"></div>
+            </section>
+            <section class="bloque">
+                <div id="detalle-paciente"></div>
             </section>
         </main>
 
-        <!-- Vista de ayuda -->
         <main id="vista-ayuda" hidden>
             <section class="bloque">
                 <h2>Cómo usar TSA</h2>
@@ -110,10 +111,9 @@
                     <li>Llena la <strong>información de la sesión</strong>: paciente, terapeuta, fecha y número de sesión. Los cuatro datos son obligatorios.</li>
                     <li>Presiona <strong>Cargar Archivo</strong> y elige el archivo de texto con la conversación.</li>
                     <li>Presiona <strong>Realizar Análisis</strong>.</li>
-                    <li>Revisa el reporte. Después puedes <strong>exportarlo a PDF</strong> o <strong>guardarlo en el historial</strong>.</li>
+                    <li>Revisa el reporte. TSA guarda automáticamente el análisis correcto en el historial. Después puedes <strong>exportarlo a PDF</strong>.</li>
                 </ol>
             </section>
-
             <section class="bloque">
                 <h2>Cómo debe estar escrito el archivo</h2>
                 <ul>
@@ -123,71 +123,26 @@
                     <li>Se aceptan letras, números y los signos de puntuación comunes. Los símbolos raros y los emojis se marcan como error.</li>
                 </ul>
             </section>
-
             <section class="bloque">
                 <h2>Qué analiza el sistema</h2>
                 <dl class="definiciones">
-                    <dt>Turnos del terapeuta</dt>
-                    <dd>Pregunta, reflexión o afirmación.</dd>
-                    <dt>Turnos del paciente</dt>
-                    <dd>Resistencia, cambio positivo o relato emocional.</dd>
-                    <dt>Emociones</dt>
-                    <dd>Ansiedad, tristeza, desesperanza, frustración, culpa y esperanza.</dd>
-                    <dt>Intensidad</dt>
-                    <dd>Un valor de 0 a 10 en cada turno clasificado del paciente.</dd>
-                    <dt>Alianza terapéutica</dt>
-                    <dd>Favorable, Neutral o En riesgo.</dd>
+                    <dt>Turnos del terapeuta</dt><dd>Pregunta, reflexión o afirmación.</dd>
+                    <dt>Turnos del paciente</dt><dd>Resistencia, cambio positivo o relato emocional.</dd>
+                    <dt>Emociones</dt><dd>Ansiedad, tristeza, desesperanza, frustración, culpa y esperanza.</dd>
+                    <dt>Intensidad</dt><dd>Un valor de 0 a 10 en cada turno clasificado del paciente.</dd>
+                    <dt>Alianza terapéutica</dt><dd>Favorable, Neutral o En riesgo.</dd>
                 </dl>
             </section>
-
             <section class="bloque faq">
                 <h2>Preguntas frecuentes</h2>
-
-                <details>
-                    <summary>¿Por qué no me deja analizar?</summary>
-                    <p>Falta cargar un archivo o llenar algún dato de la sesión. Los campos pendientes se marcan en rojo y el aviso de arriba dice cuáles son.</p>
-                </details>
-
-                <details>
-                    <summary>¿Qué significan los errores en rojo?</summary>
-                    <p>Cada error indica la línea y la columna donde está el problema. Corrígelo en el archivo y vuelve a cargarlo.</p>
-                    <ul>
-                        <li><strong>L01:</strong> hay un carácter que no se permite.</li>
-                        <li><strong>P01:</strong> la línea no empieza con TERAPEUTA ni PACIENTE.</li>
-                        <li><strong>P02:</strong> falta el signo de dos puntos después del hablante.</li>
-                        <li><strong>P03:</strong> el turno no tiene texto.</li>
-                    </ul>
-                </details>
-
-                <details>
-                    <summary>¿Qué son los turnos sin clasificar?</summary>
-                    <p>Son turnos donde el sistema no reconoció ninguna frase de su diccionario. No es un error, pero baja la cobertura del reporte. El diccionario es exacto y no reconoce todas las variantes de una palabra; quien administre el programa puede ampliarlo.</p>
-                </details>
-
-                <details>
-                    <summary>¿Cómo se decide la alianza terapéutica?</summary>
-                    <p><strong>Favorable:</strong> hubo algún cambio positivo y toda resistencia se resolvió después. <strong>En riesgo:</strong> quedó una resistencia sin resolver. <strong>Neutral:</strong> no hubo resistencia ni cambio positivo.</p>
-                </details>
-
-                <details>
-                    <summary>¿Por qué la gráfica usa turnos y no minutos?</summary>
-                    <p>Porque el archivo de conversación no incluye la hora de cada turno.</p>
-                </details>
-
-                <details>
-                    <summary>¿El resultado sustituye el criterio del terapeuta?</summary>
-                    <p>No. Es una sugerencia basada en reglas. El sistema no entiende el sarcasmo, el tono ni el contexto, así que el profesional debe revisar el resultado.</p>
-                </details>
-
-                <details>
-                    <summary>¿Dónde se guardan los datos?</summary>
-                    <p>Solo en este navegador y este equipo; nada se envía por internet. El historial guarda los datos de la sesión y su reporte, no la conversación. Para el campo Paciente usa un código o iniciales, no el nombre completo. Si borras los datos del navegador se pierde el historial, así que conviene exportar un respaldo desde la sección Historial.</p>
-                </details>
-
-                <details>
-                    <summary>¿Cómo exporto el reporte a PDF?</summary>
-                    <p>Presiona <strong>Exportar reporte (PDF)</strong>. En el cuadro de impresión elige <strong>Guardar como PDF</strong> como destino y confirma.</p>
-                </details>
+                <details><summary>¿Por qué no me deja analizar?</summary><p>Falta cargar un archivo o llenar algún dato de la sesión. Los campos pendientes se marcan en rojo y el aviso de arriba dice cuáles son.</p></details>
+                <details><summary>¿Qué significan los errores en rojo?</summary><p>Cada error indica la línea y la columna donde está el problema. Corrígelo en el archivo y vuelve a cargarlo.</p><ul><li><strong>L01:</strong> hay un carácter que no se permite.</li><li><strong>P01:</strong> la línea no empieza con TERAPEUTA ni PACIENTE.</li><li><strong>P02:</strong> falta el signo de dos puntos después del hablante.</li><li><strong>P03:</strong> el turno no tiene texto.</li></ul></details>
+                <details><summary>¿Qué son los turnos sin clasificar?</summary><p>Son turnos donde el sistema no reconoció ninguna frase de su diccionario. No es un error, pero baja la cobertura del reporte. El diccionario es exacto y no reconoce todas las variantes de una palabra; quien administre el programa puede ampliarlo.</p></details>
+                <details><summary>¿Cómo se decide la alianza terapéutica?</summary><p><strong>Favorable:</strong> hubo algún cambio positivo y toda resistencia se resolvió después. <strong>En riesgo:</strong> quedó una resistencia sin resolver. <strong>Neutral:</strong> no hubo resistencia ni cambio positivo.</p></details>
+                <details><summary>¿Por qué la gráfica usa turnos y no minutos?</summary><p>Porque el archivo de conversación no incluye la hora de cada turno.</p></details>
+                <details><summary>¿El resultado sustituye el criterio del terapeuta?</summary><p>No. Es una sugerencia basada en reglas. El sistema no entiende el sarcasmo, el tono ni el contexto, así que el profesional debe revisar el resultado.</p></details>
+                <details><summary>¿Dónde se guardan los datos?</summary><p>Solo en este navegador y este equipo; nada se envía por internet. El historial guarda los datos de la sesión y su reporte, no la conversación. Para el campo Paciente usa un código o iniciales, no el nombre completo. Si borras los datos del navegador se pierde el historial, así que conviene exportar un respaldo desde la sección Historial.</p></details>
+                <details><summary>¿Cómo exporto el reporte a PDF?</summary><p>Presiona <strong>Exportar reporte (PDF)</strong>. En el cuadro de impresión elige <strong>Guardar como PDF</strong> como destino y confirma.</p></details>
             </section>
         </main>
     </div>
