@@ -1,4 +1,98 @@
-TERAPEUTA: ¿Cómo se ha sentido durante esta semana? 
-PACIENTE: He tenido problemas para dormir y me he sentido preocupado. 
-TERAPEUTA:  ¿Existe  alguna  situación  específica  que  esté  provocando  esa  preocupación? 
-PACIENTE: Principalmente los problemas relacionados con la escuela.
+TERAPEUTA: Buenos días. Antes de comenzar, ¿cómo se ha sentido desde nuestra última sesión?
+PACIENTE: Buenos días. He tenido una semana bastante extraña. Algunos días me sentí tranquilo, pero otros estuve muy ansioso y terminé agotado.
+TERAPEUTA: ¿Qué situaciones relaciona con esos cambios?
+PACIENTE: Principalmente la escuela. Tengo varios trabajos pendientes y siento que, aunque intento organizarme, siempre aparece algo más.
+TERAPEUTA: ¿Qué siente cuando piensa en todos esos pendientes?
+PACIENTE: Primero siento preocupación. Después me frustro porque sé que debería empezar, pero termino posponiéndolo. A veces también siento culpa.
+TERAPEUTA: ¿Qué pensamientos aparecen cuando pospone una actividad?
+PACIENTE: Pienso que ya voy tarde, que no voy a terminar y que voy a decepcionar a mis profesores. Luego me distraigo para no pensar en eso.
+TERAPEUTA: ¿Qué suele hacer para distraerse?
+PACIENTE: Juego videojuegos, veo videos o reviso el teléfono. En ese momento siento alivio, pero después me arrepiento porque perdí tiempo.
+TERAPEUTA: Entonces, el alivio dura poco y luego aparece el arrepentimiento.
+PACIENTE: Sí. Es como un ciclo. A veces incluso siento vergüenza de admitir que no avancé nada.
+TERAPEUTA: ¿Ha podido hablar de esto con alguien?
+PACIENTE: Con mi pareja. Me escucha y trata de ayudarme. Cuando me apoya, siento gratitud y cariño, aunque también me preocupa cargarle mis problemas.
+TERAPEUTA: ¿Qué le hace pensar que podría estar cargándole sus problemas?
+PACIENTE: Que últimamente hablo mucho de mis preocupaciones. No quiero que sienta que todo en la relación gira alrededor de mí.
+TERAPEUTA: ¿Ha expresado directamente esa preocupación?
+PACIENTE: Sí. Me dijo que prefiere que sea honesto y que no tengo que fingir estar bien. Eso me tranquilizó bastante.
+TERAPEUTA: ¿Qué sintió al escuchar esa respuesta?
+PACIENTE: Sentí alivio, afecto y seguridad. También un poco de sorpresa, porque esperaba que se cansara de escucharme.
+TERAPEUTA: Mencionó que algunos días estuvo tranquilo. ¿Qué ocurrió en esos días?
+PACIENTE: El martes terminé una tarea que llevaba semanas evitando. Cuando la entregué sentí satisfacción y orgullo. Hasta me dieron ganas de seguir trabajando.
+TERAPEUTA: ¿Qué fue diferente ese día?
+PACIENTE: Dividí la tarea en partes pequeñas y empecé por la más sencilla. No pensé en todo el proyecto de golpe.
+TERAPEUTA: ¿Cómo se sintió mientras avanzaba?
+PACIENTE: Al principio estaba inseguro, pero después sentí confianza. También me emocioné cuando vi que sí podía terminar algo.
+TERAPEUTA: ¿Qué pasó después de entregar la tarea?
+PACIENTE: Me sentí más ligero. Salí a caminar y disfruté el resto de la tarde. Hacía tiempo que no sentía tanta calma.
+TERAPEUTA: ¿Hubo algún momento desagradable durante la semana fuera de la escuela?
+PACIENTE: Sí. Tuve una discusión con un familiar por un asunto de horarios. Me molestó que asumiera que yo no estaba haciendo suficiente esfuerzo.
+TERAPEUTA: ¿Cómo reaccionó cuando escuchó ese comentario?
+PACIENTE: Me enojé y respondí de manera brusca. Después sentí frustración conmigo mismo porque pude haber explicado mejor lo que estaba pasando.
+TERAPEUTA: ¿Qué había detrás del enojo?
+PACIENTE: Creo que me sentí incomprendido. También estaba cansado y tenía miedo de que pensaran que soy irresponsable.
+TERAPEUTA: ¿Pudo hablar nuevamente con esa persona?
+PACIENTE: Sí, al día siguiente. Le expliqué que estoy intentando organizar mis responsabilidades. La conversación fue mejor de lo que esperaba.
+TERAPEUTA: ¿Qué sintió después de esa conversación?
+PACIENTE: Sentí alivio y un poco de esperanza. No resolvimos todo, pero al menos dejamos de discutir.
+TERAPEUTA: ¿Ha notado cambios en su sueño?
+PACIENTE: He dormido de manera irregular. Algunas noches me cuesta conciliar el sueño porque repaso mentalmente todo lo que tengo que hacer.
+TERAPEUTA: ¿Qué emociones aparecen cuando está intentando dormir?
+PACIENTE: Ansiedad, inquietud y a veces miedo de no poder cumplir con mis responsabilidades. En otras ocasiones siento tristeza porque pienso que estoy desperdiciando mi tiempo.
+TERAPEUTA: ¿Qué hace cuando nota que esos pensamientos aumentan?
+PACIENTE: Reviso la hora, miro el teléfono y calculo cuánto tiempo me queda para dormir. Eso normalmente empeora las cosas.
+TERAPEUTA: ¿Ha intentado alguna estrategia diferente?
+PACIENTE: Dos noches dejé el teléfono lejos de la cama y escribí en una libreta las tareas del día siguiente. Me sentí menos inquieto, aunque no funcionó perfectamente.
+TERAPEUTA: ¿Cómo describiría su estado de ánimo general durante esta semana?
+PACIENTE: Variable. Hubo ansiedad, frustración, culpa y tristeza, pero también tranquilidad, alegría, orgullo, cariño y esperanza.
+TERAPEUTA: ¿Hubo algún momento en que sintiera miedo o inseguridad por algo distinto a la escuela?
+PACIENTE: Sí. Me preocupa mi futuro. A veces pienso en conseguir un buen trabajo y terminar la carrera, pero siento incertidumbre sobre si voy a estar preparado.
+TERAPEUTA: ¿Qué hace que esa incertidumbre sea difícil de manejar?
+PACIENTE: Me comparo con compañeros que parecen tener todo resuelto. Siento envidia algunas veces y luego me da culpa sentirla, porque sé que cada quien tiene su propio ritmo.
+TERAPEUTA: ¿Qué piensa cuando logra dejar de compararse?
+PACIENTE: Recuerdo que también he conseguido cosas importantes. Eso me ayuda a sentir agradecimiento y a reconocer que no estoy empezando desde cero.
+TERAPEUTA: ¿Qué logro reciente le viene a la mente?
+PACIENTE: Haber mantenido mi trabajo y continuar estudiando, incluso cuando la rutina se vuelve pesada. Me hace sentir perseverante.
+TERAPEUTA: ¿Qué emociones experimenta al reconocer ese esfuerzo?
+PACIENTE: Orgullo, satisfacción y un poco de alivio. También siento motivación para mejorar.
+TERAPEUTA: ¿Ha experimentado momentos de entusiasmo o diversión?
+PACIENTE: Sí. El sábado salí con mi pareja y unos amigos. Me reí bastante y por unas horas dejé de pensar en mis pendientes.
+TERAPEUTA: ¿Cómo se sintió durante esa convivencia?
+PACIENTE: Alegre, relajado y conectado con los demás. También sentí gratitud por tener personas con quienes puedo pasar un buen rato.
+TERAPEUTA: ¿Hubo algo que le hiciera sentirse incómodo?
+PACIENTE: Al principio estaba algo tímido porque no conocía bien a una persona del grupo. Después la conversación fluyó y me sentí más cómodo.
+TERAPEUTA: ¿Qué le ayudó a sentirse más cómodo?
+PACIENTE: Que los demás me incluyeran en la conversación y no me presionaran para hablar. Sentí aceptación.
+TERAPEUTA: Regresemos a la escuela. ¿Qué pendiente le genera más preocupación actualmente?
+PACIENTE: Un proyecto que tiene varias etapas. Me abruma porque no sé cuánto tiempo tomará y temo cometer errores.
+TERAPEUTA: Si tuviera que dividirlo en una primera acción pequeña, ¿cuál sería?
+PACIENTE: Revisar las instrucciones y hacer una lista de los requisitos. Creo que podría hacerlo en veinte minutos.
+TERAPEUTA: ¿Qué podría impedirle comenzar?
+PACIENTE: La distracción, el cansancio o pensar que debo hacerlo todo perfectamente desde el principio.
+TERAPEUTA: ¿Qué podría decirse cuando aparezca ese pensamiento de perfeccionismo?
+PACIENTE: Que no necesito hacerlo perfecto en el primer intento. Puedo empezar con un borrador y corregirlo después.
+TERAPEUTA: ¿Qué siente al considerar esa posibilidad?
+PACIENTE: Menos presión. Me da algo de confianza y curiosidad por ver cuánto puedo avanzar.
+TERAPEUTA: ¿Hay alguna emoción que haya sido difícil de expresar durante esta semana?
+PACIENTE: Sí, decepción. Me decepcioné cuando cancelé un plan personal que quería cumplir. También sentí impotencia porque parecía que no podía controlar mi rutina.
+TERAPEUTA: ¿Qué hizo después de sentirse así?
+PACIENTE: Me quedé pensando en el error durante un rato. Más tarde decidí reorganizar el plan en vez de abandonarlo por completo.
+TERAPEUTA: ¿Cómo se sintió al retomarlo?
+PACIENTE: Sentí determinación. No estaba completamente motivado, pero sí dispuesto a intentarlo otra vez.
+TERAPEUTA: ¿Ha sentido calma en algún otro momento?
+PACIENTE: El domingo por la mañana. Desayuné sin prisa, escuché música y no revisé mis pendientes durante un rato. Me sentí en paz.
+TERAPEUTA: ¿Qué importancia tuvo ese momento para usted?
+PACIENTE: Me recordó que puedo descansar sin sentir que estoy haciendo algo malo. A veces necesito permitirme estar tranquilo.
+TERAPEUTA: Si compara cómo llegó a la sesión con cómo se siente ahora, ¿qué nota?
+PACIENTE: Llegué preocupado y algo avergonzado por no haber avanzado tanto como quería. Ahora me siento más ordenado y esperanzado. Todavía tengo pendientes, pero ya identifico algunas acciones concretas.
+TERAPEUTA: ¿Qué le gustaría intentar antes de nuestra próxima sesión?
+PACIENTE: Quiero dividir el proyecto escolar en tareas pequeñas, preparar una lista para el día siguiente y dejar el teléfono lejos de la cama al menos algunas noches.
+TERAPEUTA: ¿Cómo evaluaría su disposición para intentar esos cambios?
+PACIENTE: Diría que moderadamente alta. Siento motivación, aunque sé que probablemente habrá momentos de cansancio y frustración.
+TERAPEUTA: ¿Qué podría hacer si aparece un contratiempo?
+PACIENTE: Intentar no interpretar un mal día como un fracaso completo. Puedo ajustar el plan y continuar al día siguiente.
+TERAPEUTA: Para cerrar, ¿qué emoción representa mejor cómo termina esta sesión?
+PACIENTE: Esperanza. También siento tranquilidad y un poco de orgullo por haber hablado con sinceridad de lo que me está pasando.
+TERAPEUTA: Gracias por compartirlo. En la próxima sesión podremos revisar qué estrategias logró aplicar y qué dificultades aparecieron.
+PACIENTE: De acuerdo. Me voy con más claridad y con la sensación de que puedo empezar por algo pequeño.
